@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Landlord sign up - Osijek Housing{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="/static/css/login.css">
+{% endblock %}
+{% block content %}
+    <section class="login">
+        <h1>Landlord sign up</h1>
+        <p>Enter your details. We will send a verification code to your email address.</p>
+        {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+        <form action="/landlord-signup" method="post" class="login__form">
+            <label for="first_name">First name</label>
+            <input type="text" id="first_name" name="first_name" autocomplete="given-name" placeholder="Hrvoje" required>
+            <label for="last_name">Last name</label>
+            <input type="text" id="last_name" name="last_name" autocomplete="family-name" placeholder="Horvat" required>
+            <label for="email">E-mail address</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="yourmail@example.com" required>
+            <button type="submit">Continue with email</button>
+        </form>
+        <p>Already have an account? <a href="/landlord-login">Log in</a></p>
+    </section>
+{% endblock %}

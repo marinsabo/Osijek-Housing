@@ -1,6 +1,4 @@
-import code_generator
-import mailer
-
+from app.alerts import code_generator, mailer
 
 def send_verification_code_email(email: str) -> None:
     code = code_generator.issue_code(email)

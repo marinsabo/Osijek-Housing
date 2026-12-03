@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Enter verification code - Osijek Housing{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="/static/css/login.css">
+{% endblock %}
+{% block content %}
+    <section class="login">
+        <h1>Check your email</h1>
+        <p>We sent a verification code to {{ email }}. It is valid for five minutes. Check your spam folder if it does not arrive.</p>
+        {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+        <form action="/verify-code" method="post" class="login__form">
+            <input type="hidden" name="email" value="{{ email }}">
+            <input type="hidden" name="flow" value="{{ flow }}">
+            <label for="code">Verification code</label>
+            <input type="text" id="code" name="code" autocomplete="one-time-code" minlength="6" maxlength="6" required>
+            <button type="submit">Verify code</button>
+        </form>
+    </section>
+{% endblock %}
