@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Student login - Osijek Housing{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="/static/css/login.css">
+{% endblock %}
+{% block content %}
+    <h1>Explore life in Osijek!</h1>
+    <section class="login">
+    <h1>Student Login</h1>
+        <p>Students sign in through AAI@EduHr using their university account.</p>
+        <button type="button" disabled aria-describedby="aai-status">Log in with AAI@EduHr</button>
+        <p id="aai-status">AAI@EduHr login will be available after the service is registered and connected.</p>
+    </section>
+{% endblock %}

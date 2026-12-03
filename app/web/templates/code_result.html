@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Email verification - Osijek Housing{% endblock %}
+{% block content %}
+    <section class="login">
+        <h1>{% if valid %}Email verified{% else %}Code not accepted{% endif %}</h1>
+        <p role="status">{{ message }}</p>
+        {% if valid %}
+            <a href="/home">Continue to home</a>
+        {% else %}
+            {% if flow == "signup" %}
+                <a href="/landlord-signup">Try landlord sign up again</a>
+            {% else %}
+                <a href="/landlord-login">Request a new login code</a>
+            {% endif %}
+        {% endif %}
+    </section>
+{% endblock %}
