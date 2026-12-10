@@ -40,3 +40,12 @@ def listing(session, flat):
                                  description="This is test description", utilities_included=False)
 
     return new_listing
+
+@pytest.fixture()
+def user(session):
+    new_user = User(first_name="Tonald", last_name="Drump", email="tonald@example.com")
+    session.add(new_user)
+    session.commit()
+    session.refresh(new_user)
+
+    return new_user

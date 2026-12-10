@@ -136,12 +136,24 @@ Table login_code{
   id integer [primary key]
   email varchar(254) [not null]
   code_hash varchar(64) [not null]
+  created_at timestamptz [not null, default: `now()`]
   expires_at timestamptz [not null]
   attempts integer [not null, default: 0]
-  used_at timestamptz
 
   indexes {
     email
+  }
+}
+
+Table session{
+  id integer [primary key]
+  token_hash varchar(64) [not null, unique]
+  user_id integer [not null]
+  created_at timestamptz [not null, default: `now()`]
+  expires_at timestamptz [not null]
+
+  indexes {
+    user_id
   }
 }
 
@@ -160,4 +172,5 @@ Ref: report.reporter_id > users.id
 Ref: report.resolved_by > users.id
 Ref: listing_photo.listing_id > listing.id
 Ref: review.hidden_by > users.id
+Ref: session.user_id > users.id [delete: cascade]
 
