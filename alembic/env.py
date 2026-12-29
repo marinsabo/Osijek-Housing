@@ -8,6 +8,7 @@ from alembic import context
 
 from app.core.models import Base
 from app.core.database import db_url
+import app.alerts.saved_search_tables
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
