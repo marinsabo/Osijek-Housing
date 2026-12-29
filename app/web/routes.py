@@ -1,6 +1,7 @@
 from pathlib import Path
 import logging
 
+from app.core import code_generator
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 
@@ -11,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 def _send_code_page(request: Request, email: str, flow: str, error_template: str = "landlord_signup.html"):
     try:
-        from app.alerts import code_generator, email_templates
+        from app.alerts import email_templates
     except (ImportError, KeyError):
         logger.exception("Email verification modules are not ready")
         return templates.TemplateResponse(
@@ -101,7 +102,7 @@ async def verify_landlord_code(request: Request):
     flow = "signup" if form.get("flow") == "signup" else "login"
 
     try:
-        from app.alerts import code_generator
+        from app.core import code_generator
     except (ImportError, KeyError):
         logger.exception("Verification-code module is not ready")
         return templates.TemplateResponse(
